@@ -1,0 +1,6 @@
+services:
+  grimmory:
+    image: grimmory/grimmory:nightly-20261123-7cf465d4c
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
