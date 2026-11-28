@@ -11,10 +11,10 @@
 ## 运行示例
 
 ```bash
-docker run -d --name grimmory --restart unless-stopped -e TZ=Asia/Shanghai grimmory/grimmory:nightly-20261123-7cf465d4c
+docker compose up -d
 ```
 
-请按上游文档配置持久化目录和端口；仓库不包含密码、令牌或私钥。
+官方部署使用 6060 端口、MariaDB 和 `/app/data`、`/books`、`/bookdrop` 持久化目录。本 TOS 包映射宿主机 10045，数据库持久化到 `./mariadb`；密码仅通过环境变量注入，仓库不包含密码、令牌或私钥。
 
 ## 状态
 
