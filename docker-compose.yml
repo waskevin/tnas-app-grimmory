@@ -4,3 +4,33 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      USER_ID: ${APP_USER_ID:-1000}
+      GROUP_ID: ${APP_GROUP_ID:-1000}
+      DATABASE_URL: jdbc:mariadb://mariadb:3306/grimmory
+      DATABASE_USERNAME: grimmory
+      DATABASE_PASSWORD: ${DB_PASSWORD:-change-this-password}
+      API_DOCS_ENABLED: ${API_DOCS_ENABLED:-false}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    ports:
+      - "10045:6060"
+    volumes:
+      - ./data:/app/data
+      - ./books:/books
+      - ./bookdrop:/bookdrop
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: grimmory
+      MARIADB_USER: grimmory
+      MARIADB_PASSWORD: ${DB_PASSWORD:-change-this-password}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change-this-root-password}
+    volumes:
+      - ./mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
