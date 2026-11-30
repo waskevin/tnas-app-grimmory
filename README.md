@@ -1,6 +1,5 @@
 # Grimmory for TerraMaster TOS
 
-
 ## 应用信息
 
 - 上游项目：https://grimmory.org/
@@ -14,8 +13,6 @@ docker compose up -d
 ```
 
 官方部署使用 6060 端口、MariaDB 和 `/app/data`、`/books`、`/bookdrop` 持久化目录。本 TOS 包映射宿主机 10045，数据库持久化到 `./mariadb`；密码仅通过环境变量注入，仓库不包含密码、令牌或私钥。
-
-## 状态
 
 ## 应用简介
 
